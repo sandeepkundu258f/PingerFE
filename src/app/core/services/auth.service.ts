@@ -18,10 +18,28 @@ const SESSION_ID_KEY = 'pinger_session_id';
 function getOrCreateDeviceIdentifier(): string {
   let id = localStorage.getItem(DEVICE_ID_KEY);
   if (!id) {
-    id = crypto.randomUUID();
+    id = generateUuid();
     localStorage.setItem(DEVICE_ID_KEY, id);
   }
   return id;
+}
+
+/**
+ * crypto.randomUUID() is only available in secure contexts (HTTPS or
+ * localhost). When the app is served over plain HTTP from a LAN IP it is
+ * undefined, so fall back to getRandomValues (available in all contexts).
+ */
+function generateUuid(): string {
+  if (typeof crypto.randomUUID === 'function') {
+    return crypto.randomUUID();
+  }
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  // RFC 4122 version 4 UUID layout
+  bytes[6] = (bytes[6] & 0x0f) | 0x40;
+  bytes[8] = (bytes[8] & 0x3f) | 0x80;
+  const hex = Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('');
+  return `${hex.slice(0, 8)}-${hex.slice(8, 12)}-${hex.slice(12, 16)}-${hex.slice(16, 20)}-${hex.slice(20)}`;
 }
 
 /** Decodes the payload of a JWT without verifying it (client-side only). */

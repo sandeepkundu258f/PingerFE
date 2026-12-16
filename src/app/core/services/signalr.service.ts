@@ -27,6 +27,7 @@ export class SignalRService {
 
   async start(): Promise<void> {
     if (this.hub && this.hub.state !== HubConnectionState.Disconnected) return;
+    if (!this.auth.isAuthenticated()) return;
 
     this.hub = new HubConnectionBuilder()
       .withUrl(environment.hubUrl, {
@@ -49,6 +50,10 @@ export class SignalRService {
       this.connected.set(false);
       if (error) {
         console.warn('SignalR connection closed by server:', error.message);
+      }
+      // A close while still authenticated means our session is gone
+      // (server abort, expired token, or 401 on reconnect) — force logout.
+      if (this.auth.isAuthenticated()) {
         this.auth.logout();
       }
     });
