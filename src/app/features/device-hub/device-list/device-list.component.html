@@ -44,7 +44,7 @@
     <ng-container matColumnDef="lastActiveAt">
       <th mat-header-cell *matHeaderCellDef>Last Active</th>
       <td mat-cell *matCellDef="let device">
-        {{ device.lastActiveAt ? (device.lastActiveAt | date: 'medium') : '—' }}
+        {{ localDate(device.lastActiveAt) ? (localDate(device.lastActiveAt) | date: 'medium') : '—' }}
       </td>
     </ng-container>
 

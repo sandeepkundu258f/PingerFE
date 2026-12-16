@@ -1,5 +1,6 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
+import { utcToLocalDate } from '../../../shared/utils/date.utils';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
@@ -34,6 +35,11 @@ export class UserDashboardComponent implements OnInit {
   private readonly snackBar = inject(MatSnackBar);
 
   readonly columns = ['userId', 'username', 'roles', 'isDeleted', 'createdAt', 'actions'];
+
+  /** Converts a UTC date string from the API to a local Date for display. */
+  localDate(value?: string | null): Date | null {
+    return utcToLocalDate(value);
+  }
   readonly users = signal<UserDetailResponseDto[]>([]);
   readonly error = signal<string | null>(null);
 

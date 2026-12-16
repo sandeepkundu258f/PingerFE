@@ -1,5 +1,6 @@
 import { Component, OnInit, effect, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
+import { utcToLocalDate } from '../../../shared/utils/date.utils';
 import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTableModule } from '@angular/material/table';
 import { MatButtonModule } from '@angular/material/button';
@@ -31,6 +32,11 @@ export class DeviceListComponent implements OnInit {
   private readonly snackBar = inject(MatSnackBar);
 
   readonly columns = ['deviceName', 'ipAddress', 'isOnline', 'lastActiveAt', 'actions'];
+
+  /** Converts a UTC date string from the API to a local Date for display. */
+  localDate(value?: string | null): Date | null {
+    return utcToLocalDate(value);
+  }
 
   /** True when the row belongs to the device this browser is connected from. */
   isThisDevice(device: DeviceListResponseDto): boolean {
