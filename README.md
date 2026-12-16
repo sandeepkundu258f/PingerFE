@@ -1,59 +1,69 @@
-# PingerFe
+# PingerFE
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
+Angular frontend for the **Pinger** device-tracking platform. It provides JWT-based authentication, a real-time view of a user's connected devices (via SignalR), and admin-oriented user management.
 
-## Development server
+## Features
 
-To start a local development server, run:
+- **Authentication** — login (multipart form) and registration against the Pinger API; the JWT is stored in `localStorage` and attached to every request via a functional HTTP interceptor. Expired/invalid tokens (401) automatically log the user out.
+- **Device Hub (live)** — a real-time table of the signed-in user's sessions/devices, kept up to date over a SignalR WebSocket connection (`/device-hub`). Shows device name, IP address, online status, and last activity, with an action to terminate a session.
+- **User Management** — admin-only page listing all users, with deactivate / reactivate / remove actions behind confirmation dialogs.
+- **Route protection** — an auth guard protects the `/devices` and `/users` routes.
+
+## Tech stack
+
+- Angular 22 (standalone components, signals, SCSS)
+- Angular Material
+- `@microsoft/signalr` for the real-time device hub
+
+## Prerequisites
+
+- **Node.js 20+** (developed on Node 24) and npm
+- The **Pinger backend API** running at `http://localhost:5181` (exposes `/api/*` and the `/device-hub` SignalR endpoint)
+
+## Setup
 
 ```bash
-ng serve
+# install dependencies
+npm install
+
+# start the dev server (http://localhost:4200)
+npm start
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+The dev environment (`src/environments/environment.ts`) points at the backend:
 
-## Code scaffolding
+| Setting  | Value                             |
+| -------- | ----------------------------------- |
+| API URL  | `http://localhost:5181/api`         |
+| Hub URL  | `http://localhost:5181/device-hub`  |
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+If your backend runs elsewhere, update `src/environments/environment.ts` accordingly.
 
-```bash
-ng generate component component-name
-```
+## Environments
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- **Development** (`ng serve` / `ng build`): absolute URLs to `http://localhost:5181`.
+- **Production** (`ng build --configuration production`): relative URLs (`/api`, `/device-hub`), so the built app can be served behind a reverse proxy in front of the API.
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Build
 
 ```bash
+# production build → dist/pinger-fe
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+Serve the contents of `dist/pinger-fe` from any static web server, proxying `/api` and `/device-hub` to the backend.
 
-## Running unit tests
+## Project structure
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
 ```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
+src/app/
+├── core/
+│   ├── services/        # auth, signalr, device, user services
+│   ├── interceptors/    # JWT auth interceptor (Bearer header, 401 auto-logout)
+│   └── guards/          # auth route guard
+├── features/
+│   ├── auth/            # login, register
+│   ├── device-hub/      # live device list (SignalR)
+│   └── user-management/ # admin user dashboard + confirm dialog
+└── shared/models/        # API DTOs
 ```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
