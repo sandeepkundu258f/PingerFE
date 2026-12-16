@@ -31,6 +31,12 @@ export class DeviceListComponent implements OnInit {
   private readonly snackBar = inject(MatSnackBar);
 
   readonly columns = ['deviceName', 'ipAddress', 'isOnline', 'lastActiveAt', 'actions'];
+
+  /** True when the row belongs to the device this browser is connected from. */
+  isThisDevice(device: DeviceListResponseDto): boolean {
+    const current = this.signalr.currentSessionId();
+    return !!current && device.sessionId === current;
+  }
   readonly devices = signal<DeviceListResponseDto[]>([]);
   readonly error = signal<string | null>(null);
 

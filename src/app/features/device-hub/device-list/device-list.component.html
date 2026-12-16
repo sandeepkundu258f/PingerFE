@@ -19,7 +19,12 @@
   <table mat-table [dataSource]="devices()" class="full-width">
     <ng-container matColumnDef="deviceName">
       <th mat-header-cell *matHeaderCellDef>Device</th>
-      <td mat-cell *matCellDef="let device">{{ device.deviceName || '—' }}</td>
+      <td mat-cell *matCellDef="let device">
+        {{ device.deviceName || '—' }}
+        @if (isThisDevice(device)) {
+          <span class="this-device-badge">(this device)</span>
+        }
+      </td>
     </ng-container>
 
     <ng-container matColumnDef="ipAddress">

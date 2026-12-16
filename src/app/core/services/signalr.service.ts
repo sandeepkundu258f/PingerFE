@@ -1,4 +1,4 @@
-import { Injectable, signal, inject } from '@angular/core';
+import { Injectable, signal, inject, computed } from '@angular/core';
 import {
   HubConnection,
   HubConnectionBuilder,
@@ -18,6 +18,9 @@ export class SignalRService {
   /** Latest device list pushed from the hub; components react to changes. */
   readonly devices = signal<DeviceListResponseDto[]>([]);
   readonly connected = signal(false);
+
+  /** SessionId of the current connection; used to highlight "this device" in the list. */
+  readonly currentSessionId = computed(() => this.auth.currentSessionId());
 
   private readonly auth = inject(AuthService);
   private readonly deviceService = inject(DeviceService);
@@ -41,8 +44,15 @@ export class SignalRService {
       });
     });
 
+    // The backend aborts this connection when another device terminates our session.
+    this.hub.onclose((error) => {
+      this.connected.set(false);
+      if (error) {
+        console.warn('SignalR connection closed by server:', error.message);
+        this.auth.logout();
+      }
+    });
     this.hub.onreconnected(() => this.connected.set(true));
-    this.hub.onclose(() => this.connected.set(false));
 
     try {
       await this.hub.start();

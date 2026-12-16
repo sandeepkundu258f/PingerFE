@@ -7,6 +7,7 @@ import { LoginRequestDto } from '../../shared/models/api.models';
 
 const TOKEN_KEY = 'pinger_token';
 const DEVICE_ID_KEY = 'pinger_device_id';
+const SESSION_ID_KEY = 'pinger_session_id';
 
 /**
  * Stable per-browser device identifier (a GUID), persisted in localStorage.
@@ -58,6 +59,15 @@ export class AuthService {
 
   readonly token = this._token.asReadonly();
 
+  /** SessionId claim of the current token; identifies "this device" in the device list. */
+  readonly currentSessionId = computed(() => {
+    const token = this._token();
+    if (!token) return null;
+    const payload = decodeJwtPayload(token);
+    const sessionId = payload?.['SessionId'] ?? payload?.['sessionId'];
+    return typeof sessionId === 'string' ? sessionId : null;
+  });
+
   constructor(
     private http: HttpClient,
     private router: Router,
@@ -76,6 +86,7 @@ export class AuthService {
 
   logout(): void {
     localStorage.removeItem(TOKEN_KEY);
+    localStorage.removeItem(SESSION_ID_KEY);
     this._token.set(null);
     this.router.navigate(['/login']);
   }
@@ -90,6 +101,10 @@ export class AuthService {
     if (token) {
       localStorage.setItem(TOKEN_KEY, token);
       this._token.set(token);
+      const sessionId = this.currentSessionId();
+      if (sessionId) {
+        localStorage.setItem(SESSION_ID_KEY, sessionId);
+      }
     }
   }
 
