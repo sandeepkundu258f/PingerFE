@@ -1,0 +1,99 @@
+import { Injectable, computed, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Router } from '@angular/router';
+import { Observable, tap, throwError } from 'rxjs';
+import { environment } from '../../../environments/environment.js';
+import { LoginRequestDto } from '../../shared/models/api.models';
+
+const TOKEN_KEY = 'pinger_token';
+const DEVICE_ID_KEY = 'pinger_device_id';
+
+/**
+ * Stable per-browser device identifier (a GUID), persisted in localStorage.
+ * The backend keys UserSession rows on (UserId, DeviceIdentifier), so this
+ * must survive reloads and logouts — otherwise every login creates a new
+ * session row that never matches the connected hub session.
+ */
+function getOrCreateDeviceIdentifier(): string {
+  let id = localStorage.getItem(DEVICE_ID_KEY);
+  if (!id) {
+    id = crypto.randomUUID();
+    localStorage.setItem(DEVICE_ID_KEY, id);
+  }
+  return id;
+}
+
+/** Decodes the payload of a JWT without verifying it (client-side only). */
+function decodeJwtPayload(token: string): Record<string, unknown> | null {
+  try {
+    const payload = token.split('.')[1];
+    const json = atob(payload.replace(/-/g, '+').replace(/_/g, '/'));
+    return JSON.parse(json);
+  } catch {
+    return null;
+  }
+}
+
+@Injectable({ providedIn: 'root' })
+export class AuthService {
+  private readonly _token = signal<string | null>(this.readStoredToken());
+
+  /** True when a token exists and is not expired. */
+  readonly isAuthenticated = computed(() => {
+    const token = this._token();
+    if (!token) return false;
+    const payload = decodeJwtPayload(token);
+    const exp = payload?.['exp'];
+    if (typeof exp === 'number' && exp * 1000 <= Date.now()) return false;
+    return true;
+  });
+
+  readonly username = computed(() => {
+    const token = this._token();
+    if (!token) return null;
+    const payload = decodeJwtPayload(token);
+    const name = payload?.['unique_name'] ?? payload?.['sub'] ?? payload?.['name'];
+    return typeof name === 'string' ? name : null;
+  });
+
+  readonly token = this._token.asReadonly();
+
+  constructor(
+    private http: HttpClient,
+    private router: Router,
+  ) {}
+
+  login(credentials: LoginRequestDto): Observable<unknown> {
+    // The API expects multipart/form-data for login.
+    const form = new FormData();
+    form.append('Username', credentials.Username);
+    form.append('Password', credentials.Password);
+    form.append('DeviceIdentifier', getOrCreateDeviceIdentifier());
+    return this.http.post(`${environment.apiUrl}/Auth/Login`, form).pipe(
+      tap((response) => this.storeToken(response)),
+    );
+  }
+
+  logout(): void {
+    localStorage.removeItem(TOKEN_KEY);
+    this._token.set(null);
+    this.router.navigate(['/login']);
+  }
+
+  private storeToken(response: unknown): void {
+    const body = response as Record<string, unknown> | null;
+    const token =
+      (body?.['access_token'] as string | undefined) ??
+      (body?.['token'] as string | undefined) ??
+      (body?.['Token'] as string | undefined) ??
+      (typeof response === 'string' ? response : undefined);
+    if (token) {
+      localStorage.setItem(TOKEN_KEY, token);
+      this._token.set(token);
+    }
+  }
+
+  private readStoredToken(): string | null {
+    return localStorage.getItem(TOKEN_KEY);
+  }
+}

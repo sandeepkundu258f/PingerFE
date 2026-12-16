@@ -1,0 +1,38 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.brand {
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.username {
+  margin: 0 12px;
+  font-size: 14px;
+}
+
+.logout {
+  color: inherit;
+}
+
+.content {
+  flex: 1;
+  overflow: auto;
+}
+
+.active-link {
+  text-decoration: underline;
+}

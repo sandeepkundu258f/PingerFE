@@ -1,0 +1,24 @@
+.page {
+  padding: 24px;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.error-text {
+  color: #f44336;
+}
