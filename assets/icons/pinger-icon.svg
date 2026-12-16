@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="512" y2="512" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#4FC3F7"/>
+      <stop offset="1" stop-color="#01579B"/>
+    </linearGradient>
+  </defs>
+  <!-- rounded-square background -->
+  <rect x="8" y="8" width="496" height="496" rx="112" fill="url(#bg)"/>
+  <!-- sonar ping waves radiating from the dot -->
+  <g fill="none" stroke="#E1F5FE" stroke-linecap="round">
+    <path d="M 306 206 A 148 148 0 0 1 306 410" stroke-width="34" opacity="0.9"/>
+    <path d="M 356 156 A 220 220 0 0 1 356 460" stroke-width="34" opacity="0.55"/>
+  </g>
+  <!-- the ping dot -->
+  <circle cx="196" cy="308" r="72" fill="#FFFFFF"/>
+</svg>
