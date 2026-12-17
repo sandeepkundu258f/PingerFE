@@ -31,6 +31,7 @@
     margin: 8px 0 4px;
     font-size: 22px;
     font-weight: 500;
+    font-family: sans-serif;
   }
 
   .hero-subtitle {
@@ -48,6 +49,15 @@
   height: 44px;
   font-size: 15px;
   letter-spacing: 0.5px;
+  font-family: sans-serif;
+}
+
+// Use the browser default sans-serif instead of Roboto for form labels
+// and validation messages.
+.mat-mdc-form-field label,
+mat-error {
+  font-family: sans-serif;
+  font-size: 11px;
 }
 
 .error-text {
@@ -81,4 +91,13 @@
       text-decoration: underline;
     }
   }
+}
+
+mat-label {
+  font-family: sans-serif;
+  font-size: 14px;
+}
+
+mat-form-field {
+  margin-bottom: 5px;
 }
