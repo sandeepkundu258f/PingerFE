@@ -7,6 +7,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatCardModule } from '@angular/material/card';
 import { HttpErrorResponse } from '@angular/common/http';
 import { SignalRService } from '../../../core/services/signalr.service';
 import { DeviceService } from '../../../core/services/device.service';
@@ -21,6 +22,7 @@ import { DeviceListResponseDto } from '../../../shared/models/api.models';
     MatChipsModule,
     MatIconModule,
     MatTooltipModule,
+    MatCardModule,
     MatSnackBarModule,
   ],
   templateUrl: './device-list.component.html',

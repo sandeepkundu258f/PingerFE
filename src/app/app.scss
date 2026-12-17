@@ -8,6 +8,10 @@
   position: sticky;
   top: 0;
   z-index: 10;
+  gap: 8px;
+  background: linear-gradient(90deg, #0d47a1 0%, #1565c0 55%, #1976d2 100%);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
 
 .spacer {
@@ -15,24 +19,60 @@
 }
 
 .brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 20px;
   font-weight: 600;
   letter-spacing: 1px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-icon {
+  color: #bbdefb;
+}
+
+.nav {
+  display: flex;
+  gap: 4px;
+  margin: 0 8px;
+}
+
+.nav a[mat-button] {
+  color: rgba(255, 255, 255, 0.85);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.12);
+  }
+}
+
+.nav a.active-link {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.18);
 }
 
 .username {
+  display: flex;
+  align-items: center;
+  gap: 6px;
   margin: 0 12px;
   font-size: 14px;
+  color: rgba(255, 255, 255, 0.9);
+
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
 }
 
 .logout {
-  color: inherit;
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.5);
 }
 
 .content {
   flex: 1;
   overflow: auto;
-}
-
-.active-link {
-  text-decoration: underline;
 }

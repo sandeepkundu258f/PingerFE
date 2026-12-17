@@ -1,75 +1,89 @@
 <div class="page">
-  <div class="toolbar">
-    <h1>Users</h1>
-    <button mat-stroked-button (click)="load()">
-      <mat-icon>refresh</mat-icon>
-      Refresh
-    </button>
+  <div class="page-header">
+    <h1>
+      <mat-icon>group</mat-icon>
+      Users
+    </h1>
+    <div class="page-actions">
+      <button mat-stroked-button (click)="load()">
+        <mat-icon>refresh</mat-icon>
+        Refresh
+      </button>
+    </div>
   </div>
 
   @if (error()) {
-    <p class="error-text">{{ error() }}</p>
+    <p class="error-text" role="alert">
+      <mat-icon>error</mat-icon>
+      {{ error() }}
+    </p>
   }
 
-  <table mat-table [dataSource]="users()" class="full-width">
-    <ng-container matColumnDef="userId">
-      <th mat-header-cell *matHeaderCellDef>ID</th>
-      <td mat-cell *matCellDef="let user">{{ user.userId }}</td>
-    </ng-container>
+  <mat-card class="table-card">
+    <table mat-table [dataSource]="users()" class="full-width">
+      <ng-container matColumnDef="userId">
+        <th mat-header-cell *matHeaderCellDef>ID</th>
+        <td mat-cell *matCellDef="let user">{{ user.userId }}</td>
+      </ng-container>
 
-    <ng-container matColumnDef="username">
-      <th mat-header-cell *matHeaderCellDef>Username</th>
-      <td mat-cell *matCellDef="let user">{{ user.username }}</td>
-    </ng-container>
+      <ng-container matColumnDef="username">
+        <th mat-header-cell *matHeaderCellDef>Username</th>
+        <td mat-cell *matCellDef="let user">{{ user.username }}</td>
+      </ng-container>
 
-    <ng-container matColumnDef="roles">
-      <th mat-header-cell *matHeaderCellDef>Roles</th>
-      <td mat-cell *matCellDef="let user">
-        @for (role of user.userRoles ?? []; track role.roleId) {
-          <mat-chip>{{ role.roleName }}</mat-chip>
-        }
-      </td>
-    </ng-container>
+      <ng-container matColumnDef="roles">
+        <th mat-header-cell *matHeaderCellDef>Roles</th>
+        <td mat-cell *matCellDef="let user">
+          @for (role of user.userRoles ?? []; track role.roleId) {
+            <mat-chip>{{ role.roleName }}</mat-chip>
+          }
+        </td>
+      </ng-container>
 
-    <ng-container matColumnDef="isDeleted">
-      <th mat-header-cell *matHeaderCellDef>Status</th>
-      <td mat-cell *matCellDef="let user">
-        <mat-chip [color]="user.isDeleted ? 'warn' : 'primary'">
-          {{ user.isDeleted ? 'Deactivated' : 'Active' }}
-        </mat-chip>
-      </td>
-    </ng-container>
+      <ng-container matColumnDef="isDeleted">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let user">
+          <mat-chip [color]="user.isDeleted ? 'warn' : 'primary'">
+            <mat-icon matChipAvatar>{{ user.isDeleted ? 'block' : 'check_circle' }}</mat-icon>
+            {{ user.isDeleted ? 'Deactivated' : 'Active' }}
+          </mat-chip>
+        </td>
+      </ng-container>
 
-    <ng-container matColumnDef="createdAt">
-      <th mat-header-cell *matHeaderCellDef>Created</th>
-      <td mat-cell *matCellDef="let user">
-        {{ localDate(user.createdAt) ? (localDate(user.createdAt) | date: 'medium') : '—' }}
-      </td>
-    </ng-container>
+      <ng-container matColumnDef="createdAt">
+        <th mat-header-cell *matHeaderCellDef>Created</th>
+        <td mat-cell *matCellDef="let user">
+          {{ localDate(user.createdAt) ? (localDate(user.createdAt) | date: 'medium') : '—' }}
+        </td>
+      </ng-container>
 
-    <ng-container matColumnDef="actions">
-      <th mat-header-cell *matHeaderCellDef>Actions</th>
-      <td mat-cell *matCellDef="let user">
-        @if (user.isDeleted) {
-          <button mat-icon-button matTooltip="Reactivate" (click)="reactivate(user)">
-            <mat-icon>restore</mat-icon>
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let user">
+          @if (user.isDeleted) {
+            <button mat-icon-button matTooltip="Reactivate" (click)="reactivate(user)">
+              <mat-icon>restore</mat-icon>
+            </button>
+          } @else {
+            <button mat-icon-button matTooltip="Deactivate" (click)="deactivate(user)">
+              <mat-icon>block</mat-icon>
+            </button>
+          }
+          <button mat-icon-button color="warn" matTooltip="Remove" (click)="remove(user)">
+            <mat-icon>delete</mat-icon>
           </button>
-        } @else {
-          <button mat-icon-button matTooltip="Deactivate" (click)="deactivate(user)">
-            <mat-icon>block</mat-icon>
-          </button>
-        }
-        <button mat-icon-button color="warn" matTooltip="Remove" (click)="remove(user)">
-          <mat-icon>delete</mat-icon>
-        </button>
-      </td>
-    </ng-container>
+        </td>
+      </ng-container>
 
-    <tr mat-header-row *matHeaderRowDef="columns"></tr>
-    <tr mat-row *matRowDef="let row; columns: columns"></tr>
+      <tr mat-header-row *matHeaderRowDef="columns"></tr>
+      <tr mat-row *matRowDef="let row; columns: columns"></tr>
 
-    <tr class="mat-row" *matNoDataRow>
-      <td class="mat-cell" [attr.colspan]="columns.length">No users found.</td>
-    </tr>
-  </table>
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell empty-cell" [attr.colspan]="columns.length">
+          <mat-icon>people_outline</mat-icon>
+          <p>No users found.</p>
+        </td>
+      </tr>
+    </table>
+  </mat-card>
 </div>

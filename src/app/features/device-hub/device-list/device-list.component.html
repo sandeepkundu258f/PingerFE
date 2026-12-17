@@ -1,8 +1,12 @@
 <div class="page">
-  <div class="toolbar">
-    <h1>Connected Devices</h1>
-    <div class="actions">
+  <div class="page-header">
+    <h1>
+      <mat-icon>devices</mat-icon>
+      Connected Devices
+    </h1>
+    <div class="page-actions">
       <mat-chip [color]="signalr.connected() ? 'primary' : 'warn'">
+        <mat-icon matChipAvatar>{{ signalr.connected() ? 'wifi' : 'wifi_off' }}</mat-icon>
         {{ signalr.connected() ? 'Live' : 'Offline' }}
       </mat-chip>
       <button mat-stroked-button (click)="refresh()">
@@ -13,61 +17,70 @@
   </div>
 
   @if (error()) {
-    <p class="error-text">{{ error() }}</p>
+    <p class="error-text" role="alert">
+      <mat-icon>error</mat-icon>
+      {{ error() }}
+    </p>
   }
 
-  <table mat-table [dataSource]="devices()" class="full-width">
-    <ng-container matColumnDef="deviceName">
-      <th mat-header-cell *matHeaderCellDef>Device</th>
-      <td mat-cell *matCellDef="let device">
-        {{ device.deviceName || '—' }}
-        @if (isThisDevice(device)) {
-          <span class="this-device-badge">(this device)</span>
-        }
-      </td>
-    </ng-container>
+  <mat-card class="table-card">
+    <table mat-table [dataSource]="devices()" class="full-width">
+      <ng-container matColumnDef="deviceName">
+        <th mat-header-cell *matHeaderCellDef>Device</th>
+        <td mat-cell *matCellDef="let device">
+          {{ device.deviceName || '—' }}
+          @if (isThisDevice(device)) {
+            <span class="this-device-badge">(this device)</span>
+          }
+        </td>
+      </ng-container>
 
-    <ng-container matColumnDef="ipAddress">
-      <th mat-header-cell *matHeaderCellDef>IP Address</th>
-      <td mat-cell *matCellDef="let device">{{ device.ipAddress || '—' }}</td>
-    </ng-container>
+      <ng-container matColumnDef="ipAddress">
+        <th mat-header-cell *matHeaderCellDef>IP Address</th>
+        <td mat-cell *matCellDef="let device">{{ device.ipAddress || '—' }}</td>
+      </ng-container>
 
-    <ng-container matColumnDef="isOnline">
-      <th mat-header-cell *matHeaderCellDef>Status</th>
-      <td mat-cell *matCellDef="let device">
-        <mat-chip [color]="device.isOnline ? 'primary' : 'warn'">
-          {{ device.isOnline ? 'Online' : 'Offline' }}
-        </mat-chip>
-      </td>
-    </ng-container>
+      <ng-container matColumnDef="isOnline">
+        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <td mat-cell *matCellDef="let device">
+          <mat-chip [color]="device.isOnline ? 'primary' : 'warn'">
+            <mat-icon matChipAvatar>{{ device.isOnline ? 'check_circle' : 'remove_circle' }}</mat-icon>
+            {{ device.isOnline ? 'Online' : 'Offline' }}
+          </mat-chip>
+        </td>
+      </ng-container>
 
-    <ng-container matColumnDef="lastActiveAt">
-      <th mat-header-cell *matHeaderCellDef>Last Active</th>
-      <td mat-cell *matCellDef="let device">
-        {{ localDate(device.lastActiveAt) ? (localDate(device.lastActiveAt) | date: 'medium') : '—' }}
-      </td>
-    </ng-container>
+      <ng-container matColumnDef="lastActiveAt">
+        <th mat-header-cell *matHeaderCellDef>Last Active</th>
+        <td mat-cell *matCellDef="let device">
+          {{ localDate(device.lastActiveAt) ? (localDate(device.lastActiveAt) | date: 'medium') : '—' }}
+        </td>
+      </ng-container>
 
-    <ng-container matColumnDef="actions">
-      <th mat-header-cell *matHeaderCellDef>Actions</th>
-      <td mat-cell *matCellDef="let device">
-        <button
-          mat-icon-button
-          color="warn"
-          matTooltip="Terminate session"
-          [disabled]="!device.sessionId"
-          (click)="terminate(device)"
-        >
-          <mat-icon>power_settings_new</mat-icon>
-        </button>
-      </td>
-    </ng-container>
+      <ng-container matColumnDef="actions">
+        <th mat-header-cell *matHeaderCellDef>Actions</th>
+        <td mat-cell *matCellDef="let device">
+          <button
+            mat-icon-button
+            color="warn"
+            matTooltip="Terminate session"
+            [disabled]="!device.sessionId"
+            (click)="terminate(device)"
+          >
+            <mat-icon>power_settings_new</mat-icon>
+          </button>
+        </td>
+      </ng-container>
 
-    <tr mat-header-row *matHeaderRowDef="columns"></tr>
-    <tr mat-row *matRowDef="let row; columns: columns"></tr>
+      <tr mat-header-row *matHeaderRowDef="columns"></tr>
+      <tr mat-row *matRowDef="let row; columns: columns"></tr>
 
-    <tr class="mat-row" *matNoDataRow>
-      <td class="mat-cell" [attr.colspan]="columns.length">No devices found.</td>
-    </tr>
-  </table>
+      <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell empty-cell" [attr.colspan]="columns.length">
+          <mat-icon>devices_other</mat-icon>
+          <p>No devices found.</p>
+        </td>
+      </tr>
+    </table>
+  </mat-card>
 </div>

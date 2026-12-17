@@ -7,6 +7,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatChipsModule } from '@angular/material/chips';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatCardModule } from '@angular/material/card';
 import { MatDialog, MatDialogModule } from '@angular/material/dialog';
 import { HttpErrorResponse } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
@@ -23,6 +24,7 @@ import { ConfirmActionDialogComponent } from '../confirm-action-dialog/confirm-a
     MatChipsModule,
     MatIconModule,
     MatTooltipModule,
+    MatCardModule,
     MatDialogModule,
     MatSnackBarModule,
   ],
