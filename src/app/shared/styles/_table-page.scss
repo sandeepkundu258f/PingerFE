@@ -37,13 +37,13 @@
 }
 
 .status-chip--offline {
-  --mat-chip-elevated-container-color: #f1f3f4;
-  --mat-chip-label-text-color: #5f6368;
-  --mat-chip-with-avatar-disabled-icon-color: #5f6368;
-  --mdc-chip-outline-color: #dadce0;
+  --mat-chip-elevated-container-color: #e1e3e6;
+  --mat-chip-label-text-color: #3c4043;
+  --mat-chip-with-avatar-disabled-icon-color: #3c4043;
+  --mdc-chip-outline-color: #9aa0a6;
 
   mat-icon[matChipAvatar] {
-    color: #5f6368;
+    color: #3c4043;
   }
 }
 
