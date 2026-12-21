@@ -14,6 +14,7 @@ import { firstValueFrom } from 'rxjs';
 import { UserService } from '../../../core/services/user.service';
 import { UserDetailResponseDto } from '../../../shared/models/api.models';
 import { ConfirmActionDialogComponent } from '../confirm-action-dialog/confirm-action-dialog.component';
+import { roleChipClass } from '../../../shared/models/role-styles';
 
 @Component({
   selector: 'app-user-dashboard',
@@ -37,6 +38,9 @@ export class UserDashboardComponent implements OnInit {
   private readonly snackBar = inject(MatSnackBar);
 
   readonly columns = ['userId', 'username', 'fullName', 'roles', 'isDeleted', 'createdAt', 'actions'];
+
+  /** Maps a role name to its chip color modifier class (see role-styles.ts). */
+  readonly roleChipClass = roleChipClass;
 
   /** Converts a UTC date string from the API to a local Date for display. */
   localDate(value?: string | null): Date | null {

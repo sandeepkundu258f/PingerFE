@@ -5,3 +5,24 @@
   flex-wrap: wrap;
   gap: 4px;
 }
+
+// Role chip colors. The role -> class mapping lives in
+// shared/models/role-styles.ts; add new roles there and a matching
+// modifier block here.
+@mixin role-chip-color($container, $label, $outline) {
+  --mat-chip-elevated-container-color: #{$container};
+  --mat-chip-label-text-color: #{$label};
+  --mdc-chip-outline-color: #{$outline};
+}
+
+.role-chip--super-admin {
+  @include role-chip-color(#f3e8fd, #7627bb, #e2c9f7);
+}
+
+.role-chip--admin {
+  @include role-chip-color(#feefe3, #b05a00, #fbd8b8);
+}
+
+.role-chip--user {
+  @include role-chip-color(#e8f0fe, #1a67d2, #c2d9fb);
+}

@@ -41,7 +41,9 @@
         <td mat-cell *matCellDef="let user">
           <div class="role-chips">
             @for (role of user.userRoles ?? []; track role.roleId) {
-            <mat-chip>{{ role.roleName }}</mat-chip>
+            <mat-chip class="role-chip" [class]="roleChipClass(role.roleName)">
+              {{ role.roleName }}
+            </mat-chip>
             }
           </div>
         </td>
