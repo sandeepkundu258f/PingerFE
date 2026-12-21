@@ -1,11 +1,14 @@
 <div class="auth-page">
   <mat-card class="auth-card">
-    <mat-card-header>
-      <mat-card-title>Sign in to Pinger</mat-card-title>
-    </mat-card-header>
+    <div class="auth-hero">
+      <mat-icon class="hero-icon">router</mat-icon>
+      <h1>Sign in to Pinger</h1>
+      <p class="hero-subtitle">Monitor your connected devices</p>
+    </div>
     <mat-card-content>
       <form [formGroup]="form" (ngSubmit)="submit()">
         <mat-form-field appearance="outline" class="full-width">
+          <mat-icon matPrefix>person</mat-icon>
           <mat-label>Username</mat-label>
           <input matInput formControlName="username" autocomplete="username" />
           @if (form.controls.username.touched && form.controls.username.invalid) {
@@ -14,6 +17,7 @@
         </mat-form-field>
 
         <mat-form-field appearance="outline" class="full-width">
+          <mat-icon matPrefix>lock</mat-icon>
           <mat-label>Password</mat-label>
           <input
             matInput
@@ -27,18 +31,21 @@
         </mat-form-field>
 
         @if (errorMessage()) {
-          <p class="error-text">{{ errorMessage() }}</p>
+          <p class="error-text" role="alert">
+            <mat-icon>error</mat-icon>
+            {{ errorMessage() }}
+          </p>
         }
 
         <button
           mat-flat-button
           color="primary"
-          class="full-width"
+          class="full-width submit-button"
           type="submit"
           [disabled]="loading()"
         >
           @if (loading()) {
-            <mat-spinner diameter="20" />
+            <mat-spinner diameter="20" strokeWidth="3" />
           } @else {
             Sign in
           }

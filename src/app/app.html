@@ -1,12 +1,29 @@
-<mat-toolbar color="primary" class="toolbar">
-  <span class="brand">Pinger</span>
+<mat-toolbar class="toolbar">
+  <a class="brand" routerLink="/devices">
+    <mat-icon class="brand-icon">router</mat-icon>
+    <span>Pinger</span>
+  </a>
   <span class="spacer"></span>
 
   @if (auth.isAuthenticated()) {
-    <a mat-button routerLink="/devices" routerLinkActive="active-link">Devices</a>
-    <a mat-button routerLink="/users" routerLinkActive="active-link">Users</a>
-    <span class="username">{{ auth.username() }}</span>
-    <button mat-stroked-button class="logout" (click)="logout()">Sign out</button>
+    <nav class="nav">
+      <a mat-button routerLink="/devices" routerLinkActive="active-link">
+        <mat-icon>devices</mat-icon>
+        Devices
+      </a>
+      <a mat-button routerLink="/users" routerLinkActive="active-link">
+        <mat-icon>group</mat-icon>
+        Users
+      </a>
+    </nav>
+    <span class="username">
+      <mat-icon>account_circle</mat-icon>
+      {{ auth.fullName() ?? auth.username() }}
+    </span>
+    <button mat-stroked-button class="logout" (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      Sign out
+    </button>
   }
 </mat-toolbar>
 

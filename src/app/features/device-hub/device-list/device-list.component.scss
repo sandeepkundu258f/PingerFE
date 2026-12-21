@@ -1,31 +1,13 @@
-.page {
-  padding: 24px;
-}
+@use '../../../shared/styles/table-page' as *;
 
-.toolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 16px;
-}
-
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.full-width {
-  width: 100%;
-}
-
-.error-text {
-  color: #f44336;
+.table-search {
+  display: block;
+  width: min(100%, 420px);
 }
 
 .this-device-badge {
   margin-left: 8px;
   font-size: 0.8em;
-  color: #3f51b5;
+  color: var(--mat-sys-primary);
   font-style: italic;
 }

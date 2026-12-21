@@ -1,5 +1,32 @@
 @use '@angular/material' as mat;
 
+// Material Symbols font used by <mat-icon>. Served locally from /fonts so
+// icons render without depending on Google Fonts at runtime.
+@font-face {
+  font-family: 'Material Symbols Rounded';
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url('/fonts/material-symbols-rounded.woff2') format('woff2');
+}
+
+mat-icon,
+.mat-icon {
+  font-family: 'Material Symbols Rounded', sans-serif;
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
 html {
   height: 100%;
 }
@@ -8,17 +35,73 @@ body {
   height: 100%;
   margin: 0;
   font-family: Roboto, 'Helvetica Neue', sans-serif;
+  background-color: var(--mat-sys-surface-container-low);
 }
 
 html {
   @include mat.theme(
     (
       color: (
-        primary: mat.$azure-palette,
-        tertiary: mat.$blue-palette,
+        primary: mat.$blue-palette,
+        tertiary: mat.$cyan-palette,
       ),
       typography: Roboto,
       density: 0,
     )
   );
+}
+
+// Shared page scaffolding used by feature pages.
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+
+  h1 {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--mat-sys-on-surface);
+
+    mat-icon {
+      color: var(--mat-sys-primary);
+    }
+  }
+}
+
+.page-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.error-text {
+  color: var(--mat-sys-error);
+  font-size: 13px;
+}
+
+:root {
+  /* Global Material typography families */
+  --mat-sys-body-font: 'Inter', sans-serif;
+  --mat-sys-plain-font: 'Inter', sans-serif;
+  --mat-sys-brand-font: 'Inter', sans-serif;
+
+  /* Specific label token used by MDC chips */
+  --mat-sys-label-large-font: 'Inter', sans-serif;
+  --mat-sys-title-small-font: 'Inter', sans-serif;
+  --mat-sys-body-medium-font: 'Inter', sans-serif;
+
+  --mat-tooltip-supporting-text-font: 'Inter', sans-serif;
+  --mat-sys-headline-small-font: 'Inter', sans-serif;
 }
