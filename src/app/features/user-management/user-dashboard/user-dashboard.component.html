@@ -13,47 +13,80 @@
   </div>
 
   @if (error()) {
-  <p class="error-text" role="alert">
-    <mat-icon>error</mat-icon>
-    {{ error() }}
-  </p>
+    <p class="error-text" role="alert">
+      <mat-icon>error</mat-icon>
+      {{ error() }}
+    </p>
   }
 
   <mat-card class="table-card">
-    <table mat-table [dataSource]="users()" class="full-width">
+    <mat-form-field class="table-search" appearance="outline">
+      <mat-label>Search users</mat-label>
+      <mat-icon matPrefix>search</mat-icon>
+      <input
+        #searchInput
+        matInput
+        type="search"
+        [value]="search()"
+        (input)="search.set(searchInput.value)"
+        aria-label="Search users by ID, username, full name, roles, or status"
+      />
+      @if (search()) {
+        <button
+          mat-icon-button
+          matSuffix
+          type="button"
+          aria-label="Clear search"
+          (click)="clearSearch(searchInput)"
+        >
+          <mat-icon>close</mat-icon>
+        </button>
+      }
+    </mat-form-field>
+
+    <table
+      mat-table
+      [dataSource]="visibleUsers()"
+      matSort
+      (matSortChange)="onSortChange($event)"
+      class="full-width"
+    >
       <ng-container matColumnDef="userId">
-        <th mat-header-cell *matHeaderCellDef>ID</th>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th>
         <td mat-cell *matCellDef="let user">{{ user.userId }}</td>
       </ng-container>
 
       <ng-container matColumnDef="username">
-        <th mat-header-cell *matHeaderCellDef>Username</th>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Username</th>
         <td mat-cell *matCellDef="let user">{{ user.username }}</td>
       </ng-container>
 
       <ng-container matColumnDef="fullName">
-        <th mat-header-cell *matHeaderCellDef>Full Name</th>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Full Name</th>
         <td mat-cell *matCellDef="let user">{{ user.fullName || '—' }}</td>
       </ng-container>
 
       <ng-container matColumnDef="roles">
-        <th mat-header-cell *matHeaderCellDef>Roles</th>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Roles</th>
         <td mat-cell *matCellDef="let user">
           <div class="role-chips">
             @for (role of user.userRoles ?? []; track role.roleId) {
-            <mat-chip class="role-chip" [class]="roleChipClass(role.roleName)">
-              {{ role.roleName }}
-            </mat-chip>
+              <mat-chip class="role-chip" [class]="roleChipClass(role.roleName)">
+                {{ role.roleName }}
+              </mat-chip>
             }
           </div>
         </td>
       </ng-container>
 
       <ng-container matColumnDef="isDeleted">
-        <th mat-header-cell *matHeaderCellDef>Status</th>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th>
         <td mat-cell *matCellDef="let user">
-          <mat-chip class="status-chip" [class.status-chip--active]="!user.isDeleted"
-            [class.status-chip--deactivated]="user.isDeleted">
+          <mat-chip
+            class="status-chip"
+            [class.status-chip--active]="!user.isDeleted"
+            [class.status-chip--deactivated]="user.isDeleted"
+          >
             <mat-icon matChipAvatar>
               {{ user.isDeleted ? 'block' : 'check_circle' }}
             </mat-icon>
@@ -62,9 +95,8 @@
         </td>
       </ng-container>
 
-
       <ng-container matColumnDef="createdAt">
-        <th mat-header-cell *matHeaderCellDef>Created</th>
+        <th mat-header-cell *matHeaderCellDef mat-sort-header>Created</th>
         <td mat-cell *matCellDef="let user">
           {{ localDate(user.createdAt) ? (localDate(user.createdAt) | date: 'medium') : '—' }}
         </td>
@@ -74,13 +106,13 @@
         <th mat-header-cell *matHeaderCellDef>Actions</th>
         <td mat-cell *matCellDef="let user">
           @if (user.isDeleted) {
-          <button mat-icon-button matTooltip="Reactivate" (click)="reactivate(user)">
-            <mat-icon>restore</mat-icon>
-          </button>
+            <button mat-icon-button matTooltip="Reactivate" (click)="reactivate(user)">
+              <mat-icon>restore</mat-icon>
+            </button>
           } @else {
-          <button mat-icon-button matTooltip="Deactivate" (click)="deactivate(user)">
-            <mat-icon>block</mat-icon>
-          </button>
+            <button mat-icon-button matTooltip="Deactivate" (click)="deactivate(user)">
+              <mat-icon>block</mat-icon>
+            </button>
           }
           <button mat-icon-button color="warn" matTooltip="Remove" (click)="remove(user)">
             <mat-icon>delete</mat-icon>
@@ -94,7 +126,7 @@
       <tr class="mat-row" *matNoDataRow>
         <td class="mat-cell empty-cell" [attr.colspan]="columns.length">
           <mat-icon>people_outline</mat-icon>
-          <p>No users found.</p>
+          <p>{{ search() ? 'No users match your search.' : 'No users found.' }}</p>
         </td>
       </tr>
     </table>

@@ -1,5 +1,10 @@
 @use '../../../shared/styles/table-page' as *;
 
+.table-search {
+  display: block;
+  width: min(100%, 420px);
+}
+
 .role-chips {
   display: flex;
   flex-wrap: wrap;
