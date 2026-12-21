@@ -13,10 +13,10 @@
   </div>
 
   @if (error()) {
-    <p class="error-text" role="alert">
-      <mat-icon>error</mat-icon>
-      {{ error() }}
-    </p>
+  <p class="error-text" role="alert">
+    <mat-icon>error</mat-icon>
+    {{ error() }}
+  </p>
   }
 
   <mat-card class="table-card">
@@ -39,21 +39,27 @@
       <ng-container matColumnDef="roles">
         <th mat-header-cell *matHeaderCellDef>Roles</th>
         <td mat-cell *matCellDef="let user">
-          @for (role of user.userRoles ?? []; track role.roleId) {
+          <div class="role-chips">
+            @for (role of user.userRoles ?? []; track role.roleId) {
             <mat-chip>{{ role.roleName }}</mat-chip>
-          }
+            }
+          </div>
         </td>
       </ng-container>
 
       <ng-container matColumnDef="isDeleted">
         <th mat-header-cell *matHeaderCellDef>Status</th>
         <td mat-cell *matCellDef="let user">
-          <mat-chip [color]="user.isDeleted ? 'warn' : 'primary'">
-            <mat-icon matChipAvatar>{{ user.isDeleted ? 'block' : 'check_circle' }}</mat-icon>
+          <mat-chip class="status-chip" [class.status-chip--active]="!user.isDeleted"
+            [class.status-chip--deactivated]="user.isDeleted">
+            <mat-icon matChipAvatar>
+              {{ user.isDeleted ? 'block' : 'check_circle' }}
+            </mat-icon>
             {{ user.isDeleted ? 'Deactivated' : 'Active' }}
           </mat-chip>
         </td>
       </ng-container>
+
 
       <ng-container matColumnDef="createdAt">
         <th mat-header-cell *matHeaderCellDef>Created</th>
@@ -66,13 +72,13 @@
         <th mat-header-cell *matHeaderCellDef>Actions</th>
         <td mat-cell *matCellDef="let user">
           @if (user.isDeleted) {
-            <button mat-icon-button matTooltip="Reactivate" (click)="reactivate(user)">
-              <mat-icon>restore</mat-icon>
-            </button>
+          <button mat-icon-button matTooltip="Reactivate" (click)="reactivate(user)">
+            <mat-icon>restore</mat-icon>
+          </button>
           } @else {
-            <button mat-icon-button matTooltip="Deactivate" (click)="deactivate(user)">
-              <mat-icon>block</mat-icon>
-            </button>
+          <button mat-icon-button matTooltip="Deactivate" (click)="deactivate(user)">
+            <mat-icon>block</mat-icon>
+          </button>
           }
           <button mat-icon-button color="warn" matTooltip="Remove" (click)="remove(user)">
             <mat-icon>delete</mat-icon>

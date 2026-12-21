@@ -17,10 +17,10 @@
   </div>
 
   @if (error()) {
-    <p class="error-text" role="alert">
-      <mat-icon>error</mat-icon>
-      {{ error() }}
-    </p>
+  <p class="error-text" role="alert">
+    <mat-icon>error</mat-icon>
+    {{ error() }}
+  </p>
   }
 
   <mat-card class="table-card">
@@ -30,7 +30,7 @@
         <td mat-cell *matCellDef="let device">
           {{ device.deviceName || '—' }}
           @if (isThisDevice(device)) {
-            <span class="this-device-badge">(this device)</span>
+          <span class="this-device-badge">(this device)</span>
           }
         </td>
       </ng-container>
@@ -43,12 +43,16 @@
       <ng-container matColumnDef="isOnline">
         <th mat-header-cell *matHeaderCellDef>Status</th>
         <td mat-cell *matCellDef="let device">
-          <mat-chip [color]="device.isOnline ? 'primary' : 'warn'">
-            <mat-icon matChipAvatar>{{ device.isOnline ? 'check_circle' : 'remove_circle' }}</mat-icon>
+          <mat-chip class="status-chip" [class.status-chip--online]="device.isOnline"
+            [class.status-chip--offline]="!device.isOnline">
+            <mat-icon matChipAvatar>
+              {{ device.isOnline ? 'check_circle' : 'remove_circle' }}
+            </mat-icon>
             {{ device.isOnline ? 'Online' : 'Offline' }}
           </mat-chip>
         </td>
       </ng-container>
+
 
       <ng-container matColumnDef="lastActiveAt">
         <th mat-header-cell *matHeaderCellDef>Last Active</th>
@@ -60,13 +64,8 @@
       <ng-container matColumnDef="actions">
         <th mat-header-cell *matHeaderCellDef>Actions</th>
         <td mat-cell *matCellDef="let device">
-          <button
-            mat-icon-button
-            color="warn"
-            matTooltip="Terminate session"
-            [disabled]="!device.sessionId"
-            (click)="terminate(device)"
-          >
+          <button mat-icon-button color="warn" matTooltip="Terminate session" [disabled]="!device.sessionId"
+            (click)="terminate(device)">
             <mat-icon>power_settings_new</mat-icon>
           </button>
         </td>

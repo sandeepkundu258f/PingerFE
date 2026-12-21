@@ -23,3 +23,37 @@
     margin: 8px 0 0;
   }
 }
+
+.status-chip--online,
+.status-chip--active{
+  --mat-chip-elevated-container-color: #e6f4ea;
+  --mat-chip-label-text-color: #137333;
+  --mat-chip-with-avatar-disabled-icon-color: #137333;
+  --mdc-chip-outline-color: #b7e1cd;
+
+  mat-icon[matChipAvatar] {
+    color: #137333;
+  }
+}
+
+.status-chip--offline {
+  --mat-chip-elevated-container-color: #f1f3f4;
+  --mat-chip-label-text-color: #5f6368;
+  --mat-chip-with-avatar-disabled-icon-color: #5f6368;
+  --mdc-chip-outline-color: #dadce0;
+
+  mat-icon[matChipAvatar] {
+    color: #5f6368;
+  }
+}
+
+.status-chip--deactivated {
+  --mat-chip-elevated-container-color: #fce8e6;
+  --mat-chip-label-text-color: #c5221f;
+  --mat-chip-with-avatar-disabled-icon-color: #c5221f;
+  --mdc-chip-outline-color: #f6aea9;
+
+  mat-icon[matChipAvatar] {
+    color: #c5221f;
+  }
+}
