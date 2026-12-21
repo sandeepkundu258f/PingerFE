@@ -1,7 +1,8 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
-import { Observable, tap, throwError } from 'rxjs';
+import { Observable, of, tap, throwError } from 'rxjs';
+import { catchError } from 'rxjs/operators';
 import { environment } from '../../../environments/environment.js';
 import { LoginRequestDto } from '../../shared/models/api.models';
 
@@ -75,6 +76,18 @@ export class AuthService {
     return typeof name === 'string' ? name : null;
   });
 
+  /** User id claim ("nameid" / nameidentifier) of the current token, for self-service lookups. */
+  readonly userId = computed(() => {
+    const token = this._token();
+    if (!token) return null;
+    const payload = decodeJwtPayload(token);
+    const id =
+      payload?.['nameid'] ??
+      payload?.['http://schemas.xmlsoap.org/ws/2005/05/identity/claims/nameidentifier'];
+    const num = typeof id === 'string' ? Number(id) : NaN;
+    return Number.isFinite(num) ? num : null;
+  });
+
   readonly token = this._token.asReadonly();
 
   /** SessionId claim of the current token; identifies "this device" in the device list. */
@@ -107,6 +120,29 @@ export class AuthService {
     localStorage.removeItem(SESSION_ID_KEY);
     this._token.set(null);
     this.router.navigate(['/login']);
+  }
+
+  /**
+   * Full name of the logged-in user, fetched from the self Fetch endpoint.
+   * Falls back to null (callers should then show the username) when the
+   * lookup fails or the field is not set.
+   */
+  readonly fullName = signal<string | null>(null);
+
+  /** Loads the current user's details so the header can show the full name. */
+  loadFullName(): void {
+    const id = this.userId();
+    if (id == null) {
+      this.fullName.set(null);
+      return;
+    }
+    this.http
+      .get<{ fullName?: string | null }>(`${environment.apiUrl}/User/${id}/Fetch`)
+      .pipe(
+        catchError(() => of(null)),
+        tap((res) => this.fullName.set(res?.fullName?.trim() || null)),
+      )
+      .subscribe();
   }
 
   private storeToken(response: unknown): void {

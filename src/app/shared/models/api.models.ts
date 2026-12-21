@@ -10,6 +10,7 @@ export interface UserRoleResponseDto {
 export interface UserDetailResponseDto {
   userId?: number;
   username: string;
+  fullName?: string | null;
   createdAt?: string;
   updatedAt?: string;
   isDeleted?: boolean;
@@ -43,6 +44,7 @@ export interface ProblemDetails {
 
 export interface RegisterRequestDto {
   username?: string | null;
+  fullName?: string | null;
   password?: string | null;
   roleIds?: number[] | null;
 }

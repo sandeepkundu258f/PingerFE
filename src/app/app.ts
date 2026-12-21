@@ -1,4 +1,5 @@
 import { Component, inject } from '@angular/core';
+import { effect } from '@angular/core';
 import { RouterOutlet, RouterLink, RouterLinkActive } from '@angular/router';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatButtonModule } from '@angular/material/button';
@@ -22,6 +23,17 @@ import { SignalRService } from './core/services/signalr.service';
 export class App {
   readonly auth = inject(AuthService);
   private readonly signalr = inject(SignalRService);
+
+  constructor() {
+    // Fetch the logged-in user's full name whenever a token becomes available.
+    effect(() => {
+      if (this.auth.isAuthenticated()) {
+        this.auth.loadFullName();
+      } else {
+        this.auth.fullName.set(null);
+      }
+    });
+  }
 
   logout(): void {
     this.signalr.stop();

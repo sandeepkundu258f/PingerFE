@@ -18,7 +18,7 @@
     </nav>
     <span class="username">
       <mat-icon>account_circle</mat-icon>
-      {{ auth.username() }}
+      {{ auth.fullName() ?? auth.username() }}
     </span>
     <button mat-stroked-button class="logout" (click)="logout()">
       <mat-icon>logout</mat-icon>

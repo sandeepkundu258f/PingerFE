@@ -36,6 +36,7 @@ export class RegisterComponent {
 
   readonly form = this.fb.nonNullable.group({
     username: ['', [Validators.required]],
+    fullName: [''],
     password: ['', [Validators.required, Validators.minLength(8)]],
   });
 
