@@ -90,3 +90,15 @@ html {
   color: var(--mat-sys-error);
   font-size: 13px;
 }
+
+:root {
+  /* Global Material typography families */
+  --mat-sys-body-font: 'Inter', sans-serif;
+  --mat-sys-plain-font: 'Inter', sans-serif;
+  --mat-sys-brand-font: 'Inter', sans-serif;
+
+  /* Specific label token used by MDC chips */
+  --mat-sys-label-large-font: 'Inter', sans-serif;
+  --mat-sys-title-small-font: 'Inter', sans-serif;
+  --mat-sys-body-medium-font: 'Inter', sans-serif;
+}
