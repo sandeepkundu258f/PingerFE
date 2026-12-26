@@ -24,29 +24,31 @@
   }
 
   <mat-card class="table-card">
-    <mat-form-field class="table-search" appearance="outline">
-      <mat-label>Search devices</mat-label>
-      <mat-icon matPrefix>search</mat-icon>
-      <input
-        #searchInput
-        matInput
-        type="search"
-        [value]="search()"
-        (input)="search.set(searchInput.value)"
-        aria-label="Search devices by name, IP address, or status"
-      />
-      @if (search()) {
-        <button
-          mat-icon-button
-          matSuffix
-          type="button"
-          aria-label="Clear search"
-          (click)="clearSearch(searchInput)"
-        >
-          <mat-icon>close</mat-icon>
-        </button>
-      }
-    </mat-form-field>
+    <div class="compact-search-wrapper">
+      <mat-form-field class="table-search" appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Search devices</mat-label>
+        <mat-icon matPrefix>search</mat-icon>
+        <input
+          #searchInput
+          matInput
+          type="search"
+          [value]="search()"
+          (input)="search.set(searchInput.value)"
+          aria-label="Search devices by name, IP address, or status"
+        />
+        @if (search()) {
+          <button
+            mat-icon-button
+            matSuffix
+            type="button"
+            aria-label="Clear search"
+            (click)="clearSearch(searchInput)"
+          >
+            <mat-icon>close</mat-icon>
+          </button>
+        }
+      </mat-form-field>
+    </div>
 
     <table
       mat-table

@@ -1,6 +1,9 @@
+@use '@angular/material' as mat;
+
 .table-card {
   border-radius: 12px;
-  overflow: hidden;
+  overflow-x: clip;
+  overflow-y: visible;
 
   th {
     font-weight: bold !important;
@@ -56,4 +59,8 @@
   mat-icon[matChipAvatar] {
     color: #c5221f;
   }
+}
+
+.compact-search-wrapper {
+  @include mat.form-field-density(-3);
 }
